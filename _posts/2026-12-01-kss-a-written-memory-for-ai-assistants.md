@@ -103,8 +103,12 @@ All of it is plain Python 3.11 with only the standard library.
    git server holds them. Empty settings are fine; a tool with nothing
    configured says so and skips that step.
 3. Add a row to `kss/REGISTRY.md` for each project.
-4. Point your assistant at `kss/PRIMER.md` at the start of every session.
-   With Claude Code, that is one line in a project's `CLAUDE.md`.
+4. Make every session read it, automatically. With Claude Code that is a
+   `SessionStart` hook that runs `tools/session_orient.py`: the assistant gets
+   the primer and a briefing before you type anything, and a second hook
+   (`session_close.py`) flags unwritten work before a long conversation is
+   compacted. Other assistants get one line at the top of their instructions
+   file pointing at `kss/PRIMER.md`. The README has the exact snippets.
 5. Run `tools/check_drift.py` after any change to the docs or to what is
    deployed.
 
