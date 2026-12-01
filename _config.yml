@@ -1,0 +1,18 @@
+title: RolliePollie
+author: Chris Csonka
+description: >-
+  Chris Csonka's workshop: tools and writing on doing real work with AI
+  assistants, carefully.
+url: "https://rolliepollie.org"
+baseurl: ""
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+minima:
+  social_links:
+    github: csonkarolliepollie
+header_pages:
+  - about.md
+permalink: /writing/:year/:title/
+exclude: [README.md]
