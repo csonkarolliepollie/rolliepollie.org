@@ -1,25 +1,52 @@
 ---
 layout: post
 title: "My AI assistant kept forgetting why. So I wrote it a constitution."
-description: "KSS, the Knowledge Stewardship System: what it is, why it exists, and how to use it on your own projects."
+description: "KSS, the Knowledge Stewardship System: governance and drift checks for AI-assisted projects, what it adds over built-in memory, and how to use it."
 author: Chris Csonka
 ---
 
 An AI assistant with real access to a machine is astonishingly capable. It can
 read the code, run the tools, fix the thing, and write it up. Then the session
-ends, and the next one starts with no memory of any of it.
+ends. The model itself keeps nothing; whatever the next session knows comes
+from files loaded at the start.
 
-That gap costs more than it looks like it should. The assistant does not just
-forget *what* was done. It forgets *why*. So it re-derives things it already
-worked out. It re-opens decisions that were settled weeks ago. And worst of
-all, when it finds something odd, it invents a plausible reason for it, and
-the plausible reason is wrong, because the real one was decided for a better
-reason that nobody wrote down.
+Tools have gotten good at loading those files. Claude Code reads `CLAUDE.md`
+and keeps its own memory notes; other assistants have equivalents. That solves
+*recall*. It does not solve the problem I kept hitting, which is about what
+goes into those files and whether anyone checks it:
 
-I ran into this over and over while building a lot of projects with an AI
-assistant as my working partner. **KSS, the Knowledge Stewardship System**, is
-what I built to stop it. It is now public:
+- **The assistant writes its own notes, and nothing verifies them.** A note
+  that was true in July is still loaded in October, long after the machine
+  changed underneath it.
+- **Decisions get re-opened.** A note says *what* was decided, rarely *why*,
+  so a later session "improves" it away.
+- **Worst of all, invented reasons.** When the assistant finds something odd,
+  it supplies a plausible explanation, and the plausible one is wrong because
+  the real reason was never written down where it would be found.
+
+I ran into this over and over while building my own apps for myself and my
+business, on an ordinary subscription, with an AI assistant as my working
+partner. **KSS, the Knowledge Stewardship System**, is what I built to stop it.
+It is less a memory system than a governance system: rules the assistant can
+propose but not change, and checks that fail when the docs stop matching
+reality. It is now public:
 [github.com/csonkarolliepollie/KSS](https://github.com/csonkarolliepollie/KSS).
+
+## Isn't that what built-in memory is for?
+
+Partly, and I use both. The difference is who owns the record and whether it
+is checked:
+
+| | Built-in memory | KSS |
+|---|---|---|
+| Who writes it | The assistant, for itself | The assistant proposes; the owner promotes doctrine |
+| Who can change a rule | The assistant | Only the owner |
+| Is it checked against reality | No | Yes: `check_drift.py` fails when a claim has rotted |
+| What was tried and rejected | Not kept | A log with evidence, so it is not re-argued |
+| Scope | Per project or per user | Across every project, including "do not assume" constraints |
+
+Memory is recall. KSS is the part that keeps the recalled things true and keeps
+the assistant from quietly rewriting the rules.
 
 ## What KSS is
 
